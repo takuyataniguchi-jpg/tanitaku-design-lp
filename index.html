@@ -1,0 +1,929 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>タニタクデザイン | 想いを、15秒で“伝わる形”に。</title>
+    <meta name="description" content="動画編集 × AI講座 × 発信サポートで、あなたの強みを届けるサポートをします。タニタクデザインの公式LP。">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
+
+    <style>
+        /* --- Reset & Base Styles --- */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Noto Sans JP', sans-serif;
+            line-height: 1.8;
+            color: #333;
+            background-color: #F9FAFB;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+            transition: opacity 0.3s;
+        }
+
+        a:hover {
+            opacity: 0.8;
+        }
+
+        ul,
+        ol {
+            list-style: none;
+        }
+
+        img {
+            max-width: 100%;
+            height: auto;
+            vertical-align: bottom;
+            border-radius: 8px;
+        }
+
+        /* --- Variables --- */
+        :root {
+            --color-main: #6495ED;
+            /* Cornflower Blue - Gentle Main */
+            --color-sub: #87CEEB;
+            /* Sky Blue - Gentle Sub */
+            --color-accent: #FFCE56;
+            /* Soft Yellow/Gold - Gentle Accent */
+            --color-bg: #FFFFFF;
+            --color-bg-gray: #F0F8FF;
+            /* AliceBlue - Very faint blue bg */
+            --color-text: #455A64;
+            /* Blue Grey - Softer than black */
+            --color-text-light: #78909C;
+            /* Lighter Blue Grey */
+            --shadow-card: 0 4px 12px rgba(100, 149, 237, 0.15);
+            /* Blue tinted shadow */
+            --radius-card: 16px;
+            --container-width: 1000px;
+            --space-section: 80px;
+        }
+
+        /* --- Utilities --- */
+        .container {
+            width: 90%;
+            max-width: var(--container-width);
+            margin: 0 auto;
+        }
+
+        .section {
+            padding: var(--space-section) 0;
+        }
+
+        .section-gray {
+            background-color: var(--color-bg-gray);
+        }
+
+        .text-center {
+            text-align: center;
+        }
+
+        .text-main {
+            color: var(--color-main);
+        }
+
+        .text-accent {
+            color: var(--color-accent);
+        }
+
+        .font-bold {
+            font-weight: 700;
+        }
+
+        .section-title {
+            font-size: 2rem;
+            color: var(--color-main);
+            margin-bottom: 3rem;
+            text-align: center;
+            font-weight: 700;
+            letter-spacing: 0.05em;
+        }
+
+        .section-title::after {
+            content: "";
+            display: block;
+            width: 60px;
+            height: 3px;
+            background-color: var(--color-sub);
+            margin: 16px auto 0;
+            border-radius: 2px;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 1rem 2.5rem;
+            border-radius: 50px;
+            font-weight: 700;
+            font-size: 1.1rem;
+            text-align: center;
+            cursor: pointer;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 12px rgba(0, 0, 0, 0.15);
+        }
+
+        .btn-primary {
+            background-color: var(--color-accent);
+            color: var(--color-text);
+            /* Darker text for readability on yellow */
+            border: none;
+        }
+
+        .btn-secondary {
+            background-color: white;
+            color: var(--color-main);
+            border: 2px solid var(--color-main);
+        }
+
+        .btn-small {
+            padding: 0.6rem 1.5rem;
+            font-size: 0.95rem;
+        }
+
+        /* --- Header --- */
+        .header {
+            background-color: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+        }
+
+        .header-inner {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            height: 70px;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--color-main);
+            letter-spacing: 0.05em;
+        }
+
+        .nav-list {
+            display: flex;
+            gap: 2rem;
+        }
+
+        .nav-item a {
+            font-size: 0.95rem;
+            font-weight: 500;
+            color: var(--color-text);
+        }
+
+        /* --- Hero --- */
+        .hero {
+            padding-top: 150px;
+            padding-bottom: 80px;
+            background: linear-gradient(135deg, var(--color-bg-gray) 0%, #ffffff 100%);
+            text-align: center;
+        }
+
+        .hero-title {
+            font-size: 3rem;
+            color: var(--color-main);
+            margin-bottom: 2rem;
+            line-height: 1.4;
+        }
+
+        .hero-subtitle {
+            font-size: 1.2rem;
+            color: var(--color-text-light);
+            margin-bottom: 3rem;
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .hero-cta {
+            display: flex;
+            gap: 1.5rem;
+            justify-content: center;
+            margin-bottom: 3rem;
+        }
+
+        .hero-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+        }
+
+        .service-card {
+            background: white;
+            padding: 2rem;
+            border-radius: var(--radius-card);
+            box-shadow: var(--shadow-card);
+            text-align: left;
+            border-top: 4px solid var(--color-sub);
+        }
+
+        .service-card-title {
+            font-size: 1.25rem;
+            margin-bottom: 0.5rem;
+            color: var(--color-main);
+        }
+
+        .service-card-desc {
+            font-size: 0.95rem;
+            color: var(--color-text-light);
+            margin-bottom: 1rem;
+        }
+
+        .service-card-output {
+            font-size: 0.9rem;
+            font-weight: 700;
+            color: var(--color-sub);
+            padding-top: 1rem;
+            border-top: 1px dashed #eee;
+        }
+
+        /* --- Problem --- */
+        .problem-list {
+            max-width: 700px;
+            margin: 0 auto;
+            background: white;
+            padding: 3rem;
+            border-radius: var(--radius-card);
+            box-shadow: var(--shadow-card);
+        }
+
+        .problem-item {
+            display: flex;
+            align-items: center;
+            margin-bottom: 1.5rem;
+            font-size: 1.1rem;
+        }
+
+        .problem-item:last-child {
+            margin-bottom: 0;
+        }
+
+        .problem-item::before {
+            content: "✔";
+            color: var(--color-sub);
+            font-weight: bold;
+            margin-right: 1rem;
+            font-size: 1.3rem;
+        }
+
+        /* --- Solution --- */
+        .solution-flow {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2rem;
+        }
+
+        .solution-step {
+            background: white;
+            padding: 2.5rem 1.5rem;
+            border-radius: var(--radius-card);
+            box-shadow: var(--shadow-card);
+            text-align: center;
+            position: relative;
+        }
+
+        .step-num {
+            width: 40px;
+            height: 40px;
+            background-color: var(--color-main);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            margin: 0 auto 1rem;
+        }
+
+        .step-title {
+            font-size: 1.3rem;
+            margin-bottom: 0.5rem;
+            color: var(--color-main);
+        }
+
+        /* --- Works --- */
+        .works-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2rem;
+        }
+
+        .work-card {
+            background: white;
+            border-radius: var(--radius-card);
+            box-shadow: var(--shadow-card);
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .work-content {
+            padding: 1.5rem;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .work-media {
+            background-color: #eee;
+            width: 100%;
+            height: 250px;
+            /* Placeholder height */
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #999;
+            position: relative;
+        }
+
+        .work-media.vertical {
+            height: 450px;
+        }
+
+        .work-title {
+            font-size: 1.2rem;
+            margin-bottom: 0.5rem;
+            color: var(--color-main);
+        }
+
+        .work-desc {
+            font-size: 0.95rem;
+            color: var(--color-text-light);
+            margin-bottom: 1rem;
+            flex-grow: 1;
+        }
+
+        .work-list {
+            font-size: 0.9rem;
+            margin-bottom: 1.5rem;
+            padding-left: 1.2rem;
+            list-style: disc;
+            color: var(--color-text);
+        }
+
+        .work-list li {
+            margin-bottom: 0.3rem;
+        }
+
+        .btn-work {
+            align-self: flex-start;
+            margin-top: auto;
+        }
+
+        /* --- Why --- */
+        .why-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2rem;
+        }
+
+        .why-card {
+            text-align: center;
+            padding: 2rem;
+            background: white;
+            border-radius: var(--radius-card);
+            box-shadow: var(--shadow-card);
+        }
+
+        .why-title {
+            font-size: 1.4rem;
+            margin-bottom: 1rem;
+            color: var(--color-main);
+            font-weight: 700;
+        }
+
+        /* --- Process --- */
+        .process-list {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .process-item {
+            display: flex;
+            align-items: center;
+            background: white;
+            padding: 1.5rem 2rem;
+            margin-bottom: 1rem;
+            border-radius: 12px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.03);
+        }
+
+        .process-num {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--color-sub);
+            margin-right: 1.5rem;
+            min-width: 30px;
+        }
+
+        /* --- About --- */
+        .about-wrap {
+            max-width: 800px;
+            margin: 0 auto;
+            text-align: center;
+            background: white;
+            padding: 3rem;
+            border-radius: var(--radius-card);
+            box-shadow: var(--shadow-card);
+        }
+
+        .about-img {
+            width: 150px;
+            height: 150px;
+            background-color: #eee;
+            /* Placeholder */
+            border-radius: 50%;
+            margin: 0 auto 2rem;
+            object-fit: cover;
+        }
+
+        .about-name {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            color: var(--color-main);
+        }
+
+        .about-text {
+            text-align: left;
+            margin-bottom: 2rem;
+        }
+
+        .about-stats {
+            display: inline-block;
+            background-color: var(--color-bg-gray);
+            padding: 1rem 2rem;
+            border-radius: 8px;
+            font-weight: 700;
+            color: var(--color-main);
+        }
+
+        /* --- FAQ --- */
+        .faq-list {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .faq-item {
+            margin-bottom: 1rem;
+            background: white;
+            border-radius: 8px;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+            overflow: hidden;
+        }
+
+        .faq-question {
+            padding: 1.5rem;
+            cursor: pointer;
+            position: relative;
+            font-weight: 700;
+            color: var(--color-main);
+            display: flex;
+            align-items: center;
+        }
+
+        .faq-question::before {
+            content: "Q.";
+            color: var(--color-sub);
+            margin-right: 1rem;
+            font-size: 1.2rem;
+        }
+
+        .faq-question::after {
+            content: "+";
+            position: absolute;
+            right: 1.5rem;
+            font-size: 1.5rem;
+            color: #999;
+            transition: transform 0.3s;
+        }
+
+        .faq-item.active .faq-question::after {
+            transform: rotate(45deg);
+        }
+
+        .faq-answer {
+            padding: 0 1.5rem 1.5rem;
+            display: none;
+            color: var(--color-text);
+            padding-left: 3.5rem;
+        }
+
+        .faq-item.active .faq-answer {
+            display: block;
+        }
+
+        /* --- Contact --- */
+        .contact-box {
+            background-color: white;
+            padding: 4rem 2rem;
+            border-radius: var(--radius-card);
+            box-shadow: var(--shadow-card);
+            text-align: center;
+            max-width: 800px;
+            margin: 0 auto;
+            border: 2px solid var(--color-main);
+        }
+
+        .contact-desc {
+            font-size: 1.2rem;
+            margin-bottom: 2rem;
+        }
+
+        .contact-links {
+            margin-top: 2rem;
+            display: flex;
+            justify-content: center;
+            gap: 1.5rem;
+            font-size: 0.9rem;
+            color: var(--color-text-light);
+        }
+
+        /* --- Footer --- */
+        .footer {
+            background-color: var(--color-main);
+            color: white;
+            padding: 3rem 0;
+            text-align: center;
+        }
+
+        .footer-logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+            margin-bottom: 1rem;
+            display: block;
+        }
+
+        .copyright {
+            font-size: 0.8rem;
+            opacity: 0.7;
+        }
+
+        /* --- Responsive --- */
+        @media (max-width: 900px) {
+
+            .solution-flow,
+            .works-grid,
+            .why-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .hero-title {
+                font-size: 2.2rem;
+            }
+
+            .hero-cta {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .nav-list {
+                display: none;
+            }
+
+            /* Simplified for MVP */
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- 1) Header -->
+    <header class="header">
+        <div class="container header-inner">
+            <div class="logo">タニタクデザイン</div>
+            <nav>
+                <ul class="nav-list">
+                    <li class="nav-item"><a href="#service">サービス</a></li>
+                    <li class="nav-item"><a href="#works">実績</a></li>
+                    <li class="nav-item"><a href="#process">流れ</a></li>
+                    <li class="nav-item"><a href="#about">プロフィール</a></li>
+                    <li class="nav-item"><a href="https://forms.gle/jENPZFz3YENSHLrF7" class="text-accent font-bold"
+                            target="_blank" rel="noopener noreferrer">お問い合わせ</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- 2) Hero -->
+    <section class="section hero">
+        <div class="container">
+            <h1 class="hero-title">想いを、15秒で<br>“伝わる形”に。</h1>
+            <p class="hero-subtitle">動画編集 × AI講座 × 発信サポートで、<br class="sp-only">あなたの強みを届けるサポートをします。</p>
+
+            <div class="hero-cta">
+                <a href="https://forms.gle/jENPZFz3YENSHLrF7" class="btn btn-primary" target="_blank"
+                    rel="noopener noreferrer">無料で相談する (30分)</a>
+                <a href="https://forms.gle/jENPZFz3YENSHLrF7" class="btn btn-secondary" target="_blank"
+                    rel="noopener noreferrer">制作の相談をする</a>
+            </div>
+
+
+
+            <div class="hero-cards" id="service">
+                <!-- A -->
+                <div class="service-card">
+                    <h3 class="service-card-title">15秒PR動画制作</h3>
+                    <p class="service-card-desc">強みが一瞬で伝わるショートを制作</p>
+                    <div class="service-card-output">成果物：15秒動画</div>
+                </div>
+                <!-- B -->
+                <div class="service-card">
+                    <h3 class="service-card-title">YouTube編集</h3>
+                    <p class="service-card-desc">見やすく整えて、更新が続く形に</p>
+                    <div class="service-card-output">成果物：編集済み動画＋サムネ</div>
+                </div>
+                <!-- C -->
+                <div class="service-card">
+                    <h3 class="service-card-title">AI初心者講座</h3>
+                    <p class="service-card-desc">“すごい”を“使える”に変える</p>
+                    <div class="service-card-output">成果物：講座＋テンプレ</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 3) Problem -->
+    <section class="section section-gray">
+        <div class="container">
+            <h2 class="section-title">こんな悩み、ありませんか？</h2>
+            <div class="problem-list">
+                <div class="problem-item">発信したいけど、まとまらない</div>
+                <div class="problem-item">編集やサムネで時間が溶ける</div>
+                <div class="problem-item">AIが気になるが、どう使うか分からない</div>
+                <div class="problem-item">頑張ってるのに伝わらない</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 4) Solution -->
+    <section class="section">
+        <div class="container">
+            <h2 class="section-title">タニタクデザインが整えます</h2>
+            <div class="solution-flow">
+                <div class="solution-step">
+                    <div class="step-num">1</div>
+                    <h3 class="step-title">想いを聴く</h3>
+                    <p>丁寧なヒアリングで<br>思考を整理します（傾聴）</p>
+                </div>
+                <div class="solution-step">
+                    <div class="step-num">2</div>
+                    <h3 class="step-title">強みを言語化</h3>
+                    <p>誰に何を伝えるか<br>設計します（設計）</p>
+                </div>
+                <div class="solution-step">
+                    <div class="step-num">3</div>
+                    <h3 class="step-title">届く形に制作</h3>
+                    <p>動画や導線を<br>形にします（制作）</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 5) Works -->
+    <section class="section section-gray" id="works">
+        <div class="container">
+            <h2 class="section-title">制作実績・作例</h2>
+            <div class="works-grid">
+
+                <!-- A) 15秒PR動画 -->
+                <div class="work-card">
+                    <!-- TODO: 動画URL差し替え (縦動画埋め込み想定) -->
+                    <div class="work-media vertical">
+                        <img src="img/work-15s.png" alt="15秒PR動画" style="width:100%; height:100%; object-fit:cover;">
+                    </div>
+                    <div class="work-content">
+                        <h3 class="work-title">15秒PR動画 (タニタクデザイン)</h3>
+                        <p class="work-desc">想いを15秒で伝わる形に。動画編集×AI講座×発信サポート</p>
+                        <a href="https://www.instagram.com/reel/DSqEdpbkz_1/?utm_source=ig_web_copy_link&igsh=MzRlODBiNWFlZA=="
+                            class="btn btn-secondary btn-small btn-work" target="_blank"
+                            rel="noopener noreferrer">動画を見る</a> <!-- TODO: リンク差し替え -->
+                    </div>
+                </div>
+
+                <!-- B) YouTube編集 -->
+                <div class="work-card">
+                    <!-- TODO: サムネイル画像差し替え -->
+                    <div class="work-media">
+                        <img src="img/work-youtube.png" alt="足場工事のプロ"
+                            style="width:100%; height:100%; object-fit:cover;">
+                    </div>
+                    <div class="work-content">
+                        <h3 class="work-title">YouTube編集</h3>
+                        <p class="work-desc">編集＋サムネ制作（継続更新をサポート）</p>
+                        <a href="#" class="btn btn-secondary btn-small btn-work">YouTubeを見る</a> <!-- TODO: リンク差し替え -->
+                    </div>
+                </div>
+
+                <!-- C) AI初心者講座 -->
+                <div class="work-card">
+                    <!-- TODO: 講座風景画像差し替え -->
+                    <div class="work-media">
+                        <img src="img/work-canva.png" alt="Canva+AI" style="width:100%; height:100%; object-fit:cover;">
+                    </div>
+                    <div class="work-content">
+                        <h3 class="work-title">AI初心者講座</h3>
+                        <p class="work-desc">
+                            AIが気になるけど不安…という方へ。基本→実演→すぐ使えるテンプレまで、やさしくサポートします。
+                        </p>
+                        <ul class="work-list">
+                            <li>AIの基本がわかる</li>
+                            <li>仕事/発信に落とし込める</li>
+                            <li>テンプレで“すぐ使える”</li>
+                        </ul>
+                        <a href="https://tanitakukan.base.shop/items/118781467"
+                            class="btn btn-secondary btn-small btn-work" target="_blank"
+                            rel="noopener noreferrer">講座の詳細を見る</a> <!-- TODO: リンク差し替え -->
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- 6) Why -->
+    <section class="section">
+        <div class="container">
+            <h2 class="section-title">選ばれる理由</h2>
+            <div class="why-grid">
+                <div class="why-card">
+                    <h3 class="why-title">傾聴と言語化</h3>
+                    <p>看護師25年の“聴く力”で<br>想いを整理します</p>
+                </div>
+                <div class="why-card">
+                    <h3 class="why-title">成果物重視</h3>
+                    <p>話して終わりではなく、<br>使える形まで納品します</p>
+                </div>
+                <div class="why-card">
+                    <h3 class="why-title">続く仕組み</h3>
+                    <p>AI×テンプレ活用で、<br>継続できる運用にします</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 7) Process -->
+    <section class="section section-gray" id="process">
+        <div class="container">
+            <h2 class="section-title">提供の流れ</h2>
+            <div class="process-list">
+                <div class="process-item">
+                    <span class="process-num">01</span>
+                    <div class="process-text">ヒアリング (現状の課題・想いの整理)</div>
+                </div>
+                <div class="process-item">
+                    <span class="process-num">02</span>
+                    <div class="process-text">方向性整理 (ターゲット・伝える内容の設計)</div>
+                </div>
+                <div class="process-item">
+                    <span class="process-num">03</span>
+                    <div class="process-text">企画提案 (構成案・ラフ確認)</div>
+                </div>
+                <div class="process-item">
+                    <span class="process-num">04</span>
+                    <div class="process-text">制作 (動画編集・資料作成など)</div>
+                </div>
+                <div class="process-item">
+                    <span class="process-num">05</span>
+                    <div class="process-text">改善 (納品後のフィードバック・修正)</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 8) About -->
+    <section class="section" id="about">
+        <div class="container">
+            <h2 class="section-title">プロフィール</h2>
+            <div class="about-wrap">
+                <img src="img/profile.jpg" alt="谷口卓也" class="about-img">
+                <h3 class="about-name">谷口 卓也 (タニタク)</h3>
+                <p class="about-text">
+                    看護師25年（高齢者・終末期・教育リーダー）を経て、現在はAI×デザイン×マーケティングで、想いを価値に変える制作・講座・運用支援を提供しています。
+                    丁寧な「傾聴」と、相手に合わせた「翻訳」が得意です。
+                </p>
+                <!-- 実績数値 -->
+                <div class="about-stats">
+                    マンツーマン講座実施 100回以上
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 9) FAQ -->
+    <section class="section section-gray">
+        <div class="container">
+            <h2 class="section-title">よくある質問</h2>
+            <div class="faq-list">
+                <div class="faq-item">
+                    <div class="faq-question">Q. 何も決まってなくても相談OK？</div>
+                    <div class="faq-answer">
+                        はい、大丈夫です。むしろ「何から始めたらいいか分からない」段階からのご相談も多いです。壁打ち相手としてご利用ください。
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-question">Q. 素材がなくても大丈夫？</div>
+                    <div class="faq-answer">
+                        はい。フリー素材やAI生成を活用することも可能です。必要に応じて撮影のディレクションも行います。
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-question">Q. AI初心者でも受講できる？</div>
+                    <div class="faq-answer">
+                        もちろんです。難しい専門用語は使わず、直感的に使えるツール選びからサポートします。
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-question">Q. 納期は？</div>
+                    <div class="faq-answer">
+                        内容によりますが、動画1本であれば素材受領から3〜5営業日が目安です。お急ぎの場合はご相談ください。
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 10) CTA (Contact) -->
+    <section class="section" id="contact">
+        <div class="container">
+            <div class="contact-box">
+                <h2 class="section-title" style="margin-bottom: 1.5rem;">まずは30分、話してみませんか？</h2>
+                <p class="contact-desc">想いを整理して、届く形に整えるところから<br>一緒に始めましょう。</p>
+
+                <a href="https://forms.gle/jENPZFz3YENSHLrF7" class="btn btn-primary" target="_blank"
+                    rel="noopener noreferrer">無料相談を申し込む</a> <!-- TODO: フォームリンク差し替え -->
+
+                <div class="contact-links">
+                    <span>LINEで相談</span> <!-- TODO: LINEリンク -->
+                    <span>メールで相談</span> <!-- TODO: メールリンク -->
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 11) Footer -->
+    <footer class="footer">
+        <div class="container">
+            <span class="footer-logo">タニタクデザイン</span>
+            <div style="margin-bottom: 1.5rem;">
+                <a href="https://lit.link/tanitaku14" target="_blank" rel="noopener noreferrer"
+                    style="color: white; border-bottom: 1px solid white; padding-bottom: 2px;">Lit.Link
+                    (プロフィール・SNS一覧)</a>
+            </div>
+            <div style="margin-bottom: 1.5rem; font-size: 0.9rem;">
+                Contact: <a href="mailto:tanitaku.kango@gmail.com"
+                    style="color: white; text-decoration: underline;">tanitaku.kango@gmail.com</a>
+            </div>
+            <p class="copyright">&copy; 2025 Tanitaku Design. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script>
+        // FAQ Accordion
+        document.querySelectorAll('.faq-question').forEach(item => {
+            item.addEventListener('click', () => {
+                const parent = item.parentElement;
+                parent.classList.toggle('active');
+            });
+        });
+
+        // Smooth Scroll for Anchors
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const targetId = this.getAttribute('href').substring(1);
+                const target = document.getElementById(targetId);
+                if (target) {
+                    window.scrollTo({
+                        top: target.offsetTop - 70, // Header text height offset
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+    </script>
+</body>
+
+</html>
